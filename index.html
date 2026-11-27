@@ -4,54 +4,68 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Крой — кожевенная мастерская</title>
-    <meta name="theme-color" content="#191817" />
     <meta
       name="description"
-      content="Дорожная сумка, картхолдер и ремень ручной работы. Выберите изделие, оттенок кожи и инициалы для тиснения."
+      content="Кожевенная мастерская. Коллекция сумок и аксессуаров, фотографии процесса и индивидуальный конструктор."
     />
-    <meta property="og:title" content="КРОЙ — кожевенная мастерская" />
+    <meta name="theme-color" content="#191817" />
+    <link rel="canonical" href="https://damirsaxapo.github.io/kroy-leather/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Крой — кожевенная мастерская" />
     <meta
       property="og:description"
-      content="Держит форму. Коллекция кожаных вещей и конструктор личного изделия."
+      content="Кожевенная мастерская. Коллекция сумок и аксессуаров, фотографии процесса и индивидуальный конструктор."
+    />
+    <meta
+      property="og:url"
+      content="https://damirsaxapo.github.io/kroy-leather/"
     />
     <meta
       property="og:image"
       content="https://damirsaxapo.github.io/kroy-leather/assets/share.jpg"
     />
-    <link rel="icon" type="image/svg+xml" href="icon.svg" />
-    <link rel="preload" href="assets/hero.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
-    <meta
-      property="og:url"
-      content="https://damirsaxapo.github.io/kroy-leather/"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <script defer src="navigation.js"></script>
   </head>
-  <body id="top">
+  <body id="top" class="hide" data-page="index">
     <a class="skip" href="#main">К содержанию</a>
-    <header>
-      <div class="wrap bar">
-        <a href="#top" class="brand" aria-label="Крой, главная"
-          ><img src="icon.svg" width="36" height="36" alt="" />КРОЙ</a
+    <header class="site-head">
+      <div class="wrap head-bar">
+        <a class="brand" href="./" aria-label="Крой, главная"
+          ><img src="icon.svg" width="36" height="36" alt="" /><span
+            >КРОЙ</span
+          ></a
         >
-        <nav aria-label="Навигация">
-          <a href="#collection">Коллекция</a><a href="#craft">Материал</a>
+        <nav class="wide-nav" aria-label="Основные разделы">
+          <a href="collection.html">Коллекция</a
+          ><a href="workshop.html">Мастерская</a
+          ><a href="materials.html">Кожа и детали</a
+          ><a href="care.html">Уход</a>
         </nav>
-        <a class="head-action" href="#custom">Подобрать изделие</a>
+        <a class="nav-cta" href="configure.html">Собрать изделие</a>
+        <details class="mobile-nav">
+          <summary aria-label="Меню сайта">Меню</summary>
+          <nav aria-label="Мобильное меню">
+            <a href="./">Главная</a><a href="collection.html">Коллекция</a
+            ><a href="workshop.html">Мастерская</a
+            ><a href="materials.html">Кожа и детали</a
+            ><a href="care.html">Уход</a
+            ><a href="configure.html">Собрать изделие</a>
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main">
       <section class="hero">
         <img
-          class="hero-photo"
-          src="assets/hero.webp"
           alt="Дорожная сумка из коньячной кожи в боковом свете"
+          class="hero-photo"
           fetchpriority="high"
+          src="assets/hero.webp"
         />
         <div class="wrap hero-inner">
           <div class="hero-copy">
@@ -59,11 +73,11 @@
             <h1>Держит<br />форму<span>.</span></h1>
             <p class="lead">
               Кожаные вещи для дорог и будней. Выверенный крой, открытая фактура
-              и&nbsp;шов, который хочется рассмотреть.
+              и шов, который хочется рассмотреть.
             </p>
-            <a class="solid" href="#collection">Смотреть коллекцию</a>
+            <a class="solid" href="collection.html">Смотреть коллекцию</a>
           </div>
-          <a class="hero-spec" href="#bag"
+          <a class="hero-spec" href="bag.html"
             ><i></i
             ><span
               >Изделие в кадре<strong>Дорожная сумка «Маршрут»</strong></span
@@ -71,261 +85,162 @@
           >
         </div>
       </section>
-      <section class="catalog wrap" id="collection">
-        <p class="label"><b></b>Предметный каталог</p>
-        <div class="section-top">
-          <h2>Коллекция<span>.</span></h2>
-          <p>
-            Три формы на каждый день.<br />Выберите свою и настройте детали.
-          </p>
-        </div>
-        <div class="products">
-          <article id="bag">
-            <button
-              class="product-img"
-              type="button"
-              data-details="bag"
-              aria-label="Рассмотреть сумку Маршрут"
-            >
-              <img
-                src="assets/bag.webp"
-                loading="lazy"
-                alt="Дорожная сумка Маршрут"
-              />
-            </button>
-            <div class="product-label">Дорожная сумка</div>
-            <h3>Маршрут</h3>
-            <p>48 × 28 × 25 см. Для смены одежды и несессера на выходные.</p>
-            <div class="product-actions">
-              <button class="text-link" type="button" data-details="bag">
-                Что помещается</button
-              ><a class="base-link" href="#custom" data-base="bag"
-                >Собрать на основе этой</a
-              >
-            </div>
-          </article>
-          <article id="wallet">
-            <button
-              class="product-img"
-              type="button"
-              data-details="wallet"
-              aria-label="Рассмотреть картхолдер Контур"
-            >
-              <img
-                src="assets/wallet.webp"
-                loading="lazy"
-                alt="Бордовый картхолдер Контур"
-              />
-            </button>
-            <div class="product-label">Картхолдер</div>
-            <h3>Контур</h3>
-            <p>10 × 7 см. Три наружных слота и центральный карман.</p>
-            <div class="product-actions">
-              <button class="text-link" type="button" data-details="wallet">
-                Что помещается</button
-              ><a class="base-link" href="#custom" data-base="wallet"
-                >Собрать на основе этой</a
-              >
-            </div>
-          </article>
-          <article id="belt">
-            <button
-              class="product-img"
-              type="button"
-              data-details="belt"
-              aria-label="Рассмотреть ремень Линия"
-            >
-              <img
-                src="assets/belt.webp"
-                loading="lazy"
-                alt="Шоколадный ремень Линия с латунной пряжкой"
-              />
-            </button>
-            <div class="product-label">Поясной ремень</div>
-            <h3>Линия</h3>
-            <p>Ширина 3,5 см. Длина подбирается по вашему ремню.</p>
-            <div class="product-actions">
-              <button class="text-link" type="button" data-details="belt">
-                Как снять мерку</button
-              ><a class="base-link" href="#custom" data-base="belt"
-                >Собрать на основе этой</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="custom" class="custom">
-        <div class="wrap config">
-          <div class="config-head">
-            <p class="label"><b></b>Индивидуальный подбор</p>
-            <h2>Ваш крой<span>.</span></h2>
-            <p>
-              Начните с модели из коллекции. Подберите фактуру, нить и край,
-              затем примерьте инициалы.
-            </p>
-          </div>
-          <form id="config-form">
-            <label for="model">Базовая модель</label
-            ><select id="model">
-              <option value="bag">Сумка «Маршрут»</option>
-              <option value="wallet">Картхолдер «Контур»</option>
-              <option value="belt">Ремень «Линия»</option>
-            </select>
-            <fieldset>
-              <legend>Оттенок кожи</legend>
-              <div class="colors" id="skin-colors"></div>
-            </fieldset>
-            <div class="config-pair">
-              <div>
-                <label for="texture">Фактура</label
-                ><select id="texture">
-                  <option>Гладкая</option>
-                  <option>Зернистая</option>
-                </select>
-              </div>
-              <div>
-                <label for="edge">Обработка края</label
-                ><select id="edge">
-                  <option>В тон кожи</option>
-                  <option>Тёмный урез</option>
-                </select>
-              </div>
-            </div>
-            <fieldset>
-              <legend>Нить</legend>
-              <div class="colors" id="thread-colors"></div>
-            </fieldset>
-            <div class="belt-length" hidden>
-              <label for="length">Ваша мерка, см</label
-              ><input
-                id="length"
-                type="number"
-                min="1"
-                max="300"
-                step="0.1"
-                inputmode="decimal"
-                placeholder="Например, 90"
-              /><button type="button" class="measure-link" data-details="belt">
-                Как измерить свой ремень
-              </button>
-            </div>
-            <label for="initials">Инициалы <small>до трёх букв</small></label
-            ><input
-              id="initials"
-              maxlength="3"
-              placeholder="Без тиснения"
-              autocomplete="off"
-              spellcheck="false"
-              pattern="[А-Яа-яЁёA-Za-z]{0,3}"
-              title="До трёх русских или латинских букв"
-            />
-            <a class="review-link" href="#spec">Посмотреть результат</a>
-          </form>
-          <div class="sample-wrap" id="spec">
-            <div class="sample" id="sample">
-              <div class="hide-edge">
-                <span class="sample-brand">КРОЙ</span
-                ><strong id="stamp"></strong>
-              </div>
-            </div>
-            <p>Образец кожи и строчки <span id="sample-caption"></span></p>
-            <div class="spec-card">
-              <h3>Спецификация</h3>
-              <dl id="spec-lines"></dl>
-              <button class="solid" type="submit" form="config-form">
-                Скачать спецификацию
-              </button>
-              <p class="form-status" role="status"></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="craft" class="craft wrap">
-        <div>
-          <p class="label"><b></b>Кожа в деталях</p>
-          <h2>Материал<span>.</span></h2>
-        </div>
-        <div class="craft-notes">
-          <details open>
-            <summary>Как меняется поверхность</summary>
-            <p>
-              Места постоянного касания со временем становятся мягче и
-              приобретают блеск. На гладкой коже эти перемены особенно заметны
-              на ручках и сгибах.
-            </p>
-          </details>
-          <details>
-            <summary>Что такое седельный шов</summary>
-            <p>
-              Две иглы проходят навстречу друг другу через каждое отверстие. С
-              обеих сторон получается ровная линия стежков.
-            </p>
-          </details>
-          <details>
-            <summary>Как ухаживать</summary>
-            <p>
-              Смахивайте пыль мягкой сухой тканью. Если изделие намокло, дайте
-              ему высохнуть при комнатной температуре. Средство для ухода
-              сначала испытайте на скрытом участке.
-            </p>
-          </details>
-        </div>
-      </section>
-    </main>
-    <footer>
       <div class="wrap">
-        <a class="brand" href="#top"
-          ><img src="icon.svg" alt="" width="31" height="31" />КРОЙ</a
-        ><span>Демонстрационная коллекция мастерской</span
-        ><a href="#top">Наверх</a>
-      </div>
-    </footer>
-    <dialog id="product-dialog" aria-labelledby="detail-name">
-      <div class="product-sheet">
-        <button class="sheet-close" type="button" aria-label="Закрыть">
-          ×
-        </button>
-        <div class="sheet-visual">
-          <img id="detail-img" alt="" />
-          <div class="view-switch" role="group" aria-label="Ракурс изделия">
-            <button type="button" data-view="use" aria-pressed="true">
-              В использовании</button
-            ><button type="button" data-view="front" aria-pressed="false">
-              Внешний вид
-            </button>
-          </div>
-        </div>
-        <div class="sheet-info">
-          <p class="label" id="detail-kind"></p>
-          <h2 id="detail-name"></h2>
-          <h3 id="detail-purpose"></h3>
-          <p id="detail-story"></p>
-          <dl class="detail-spec" id="detail-spec"></dl>
-          <div id="measuring-guide" hidden>
-            <h3>Как снять мерку</h3>
-            <p>
-              Разложите привычный ремень прямо. Измерьте от основания язычка
-              пряжки до отверстия, которым вы пользуетесь.
-            </p>
-            <figure
-              class="belt-diagram"
-              aria-label="Схема замера от основания язычка до рабочего отверстия"
-            >
-              <div class="belt-drawing">
-                <i class="buckle"></i><i class="belt-holes"></i>
-              </div>
-              <div class="dimension"><span>ваша мерка</span></div>
-              <figcaption>
-                <span>Основание язычка</span><span>Рабочее отверстие</span>
-              </figcaption>
-            </figure>
-          </div>
-          <a class="solid" id="detail-base" href="#custom"
-            >Собрать на основе этой</a
+        <div class="index-rail">
+          <a href="collection.html"
+            ><img
+              src="assets/wallet-filled.webp"
+              alt="Коллекция"
+              loading="lazy"
+              decoding="async"
+            /><span
+              ><strong>Коллекция</strong><small>Три базовые модели</small></span
+            ></a
+          ><a href="workshop.html"
+            ><img
+              src="assets/saddle-stitch.webp"
+              alt="Мастерская"
+              loading="lazy"
+              decoding="async"
+            /><span
+              ><strong>Мастерская</strong><small>Раскрой и шов</small></span
+            ></a
+          ><a href="materials.html"
+            ><img
+              src="assets/hides.webp"
+              alt="Образцы кожи"
+              loading="lazy"
+              decoding="async"
+            /><span
+              ><strong>Образцы кожи</strong
+              ><small>Фактуры и отделка</small></span
+            ></a
           >
         </div>
       </div>
-    </dialog>
+      <section class="wrap block">
+        <div class="sub-heading">
+          <div>
+            <p class="overline">Предметный каталог</p>
+            <h2>Коллекция.</h2>
+          </div>
+          <a class="story-link" href="collection.html">Открыть каталог</a>
+        </div>
+        <div class="story-grid">
+          <a class="story-card" href="bag.html"
+            ><div class="card-image">
+              <img
+                src="assets/bag.webp"
+                alt="Коньячная дорожная сумка с двумя короткими ручками"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="overline">Дорожная сумка</p>
+            <h3>Маршрут</h3>
+            <p class="card-note">48 × 28 × 25 см · на выходные</p></a
+          ><a class="story-card" href="wallet.html"
+            ><div class="card-image">
+              <img
+                src="assets/wallet.webp"
+                alt="Картхолдер Контур из бордовой кожи"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="overline">Картхолдер</p>
+            <h3>Контур</h3>
+            <p class="card-note">10 × 7 см · для карт и купюры</p></a
+          ><a class="story-card" href="belt.html"
+            ><div class="card-image">
+              <img
+                src="assets/belt.webp"
+                alt="Тёмно-коричневый ремень с прямоугольной латунной пряжкой"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="overline">Поясной ремень</p>
+            <h3>Линия</h3>
+            <p class="card-note">Ширина 3,5 см · по вашей мерке</p></a
+          >
+        </div>
+      </section>
+      <div class="band">
+        <section class="wrap spread">
+          <figure>
+            <img
+              src="assets/leather-bench.webp"
+              alt="Верстак с выкройкой, ножом и листом коньячной кожи"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div>
+            <p class="overline">Внутри мастерской</p>
+            <h2>От выкройки до шва.</h2>
+            <p>
+              Работа начинается с того, как вещь будет открываться, сгибаться и
+              лежать в руке. На верстаке видно, почему у картхолдера важен
+              каждый миллиметр, а у дорожной сумки — место крепления ручки.
+            </p>
+            <a class="story-link" href="workshop.html">Посмотреть процесс</a>
+          </div>
+        </section>
+      </div>
+      <section class="wrap spread flip">
+        <figure>
+          <img
+            src="assets/hides.webp"
+            alt="Гладкая коньячная, зернистая бордовая и тёмно-коричневая кожа"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div>
+          <p class="overline">Фактура и цвет</p>
+          <h2>Кожа крупно.</h2>
+          <p>
+            Сравните гладкую и зернистую поверхность, рассмотрите линию строчки
+            и обработку среза. Из справочника можно перейти в конструктор и
+            собрать эти детали в одной вещи.
+          </p>
+          <a class="story-link" href="materials.html">Изучить образцы</a>
+        </div>
+      </section>
+      <section class="banner">
+        <div class="wrap">
+          <div>
+            <h2>Своё сочетание.</h2>
+            <p>
+              Выберите модель, кожу, нить и инициалы. Образец меняется на экране
+              вместе с вашими настройками.
+            </p>
+          </div>
+          <a class="action-link" href="configure.html">Собрать изделие</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-row">
+          <a class="brand" href="./" aria-label="Крой, главная"
+            ><img src="icon.svg" width="36" height="36" alt="" /><span
+              >КРОЙ</span
+            ></a
+          >
+          <nav aria-label="Разделы в подвале">
+            <a href="collection.html">Коллекция</a
+            ><a href="workshop.html">Мастерская</a
+            ><a href="materials.html">Кожа и детали</a
+            ><a href="care.html">Уход</a
+            ><a href="configure.html">Собрать изделие</a>
+          </nav>
+        </div>
+        <div class="foot-end">
+          <span>Демонстрационный сайт мастерской</span><a href="#top">Наверх</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

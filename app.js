@@ -8,18 +8,7 @@ const products = {
     texture: "Зернистая",
     edge: "В тон кожи",
     front: "bag.webp",
-    use: "bag-open.webp",
     frontAlt: "Коньячная дорожная сумка с двумя короткими ручками",
-    useAlt:
-      "Внутри открытой дорожной сумки лежат рубашка, свёрнутая футболка и несессер",
-    purpose: "Что помещается",
-    story:
-      "В раскрытой сумке видно, как уложить смену одежды для короткой поездки. Рубашку положите плоско, футболку сверните, несессер поставьте сбоку.",
-    details: [
-      ["Габариты", "48 × 28 × 25 см"],
-      ["Внутри", "Одно основное отделение и боковой карман"],
-      ["Конструкция", "Две ручки, широкая молния и латунная фурнитура"],
-    ],
   },
   wallet: {
     name: "Контур",
@@ -30,17 +19,7 @@ const products = {
     texture: "Гладкая",
     edge: "Тёмный урез",
     front: "wallet.webp",
-    use: "wallet-filled.webp",
     frontAlt: "Картхолдер Контур из бордовой кожи",
-    useAlt: "Три карты в отдельных наружных слотах бордового картхолдера",
-    purpose: "Что помещается",
-    story:
-      "Три карты лежат в отдельных слотах. Края остаются на разной высоте, поэтому нужную карту легко подцепить пальцем. По центру — карман для сложенной купюры.",
-    details: [
-      ["Размер", "10 × 7 см"],
-      ["Снаружи", "Три открытых слота для карт"],
-      ["Внутри", "Центральный плоский карман"],
-    ],
   },
   belt: {
     name: "Линия",
@@ -52,14 +31,6 @@ const products = {
     edge: "Тёмный урез",
     front: "belt.webp",
     frontAlt: "Тёмно-коричневый ремень с прямоугольной латунной пряжкой",
-    purpose: "Посадка по своей мерке",
-    story:
-      "Цельная полоса кожи проходит в шлёвки джинсов. Рабочее отверстие размечают по привычной посадке вашего ремня.",
-    details: [
-      ["Ширина", "3,5 см"],
-      ["Длина", "По вашей мерке до рабочего отверстия"],
-      ["Фурнитура", "Прямоугольная латунная пряжка"],
-    ],
   },
 };
 const skins = {
@@ -72,8 +43,7 @@ const threads = { "В тон": "#785b48", Льняная: "#eed9aa", Чёрна�
 const get = (id) => document.getElementById(id);
 const form = get("config-form");
 const model = get("model");
-const modal = get("product-dialog");
-let detailKey = "bag";
+
 function mountChoices(id, name, choices) {
   const group = get(id);
   for (const [value, color] of Object.entries(choices)) {
@@ -148,6 +118,10 @@ function render() {
 function useBase(key) {
   const product = products[key];
   model.value = key;
+  get("base-photo").src = "assets/" + product.front;
+  get("base-photo").alt = product.frontAlt;
+  get("base-name").textContent = product.kind + " «" + product.name + "»";
+  get("base-url").href = key + ".html";
   form.elements.color.value = product.color;
   form.elements.thread.value = product.thread;
   get("texture").value = product.texture;
@@ -158,83 +132,6 @@ function useBase(key) {
   get("length").required = belt;
   render();
 }
-function setView(view) {
-  const product = products[detailKey];
-  const inUse = view === "use" && product.use;
-  const img = get("detail-img");
-  img.src = "assets/" + (inUse ? product.use : product.front);
-  img.alt = inUse ? product.useAlt : product.frontAlt;
-  document
-    .querySelectorAll("[data-view]")
-    .forEach((button) =>
-      button.setAttribute("aria-pressed", String(button.dataset.view === view)),
-    );
-}
-function showProduct(key, guideOnly) {
-  detailKey = key;
-  const product = products[key];
-  get("detail-kind").textContent = product.kind;
-  get("detail-name").textContent = product.name;
-  get("detail-purpose").textContent = product.purpose;
-  get("detail-story").textContent = product.story;
-  writeRows(get("detail-spec"), product.details);
-  get("measuring-guide").hidden = key !== "belt";
-  document.querySelector(".view-switch").hidden = !product.use;
-  const link = get("detail-base");
-  link.textContent = guideOnly ? "Вернуться к мерке" : "Собрать на основе этой";
-  link.dataset.guide = String(guideOnly);
-  setView(product.use ? "use" : "front");
-  modal.showModal();
-  modal.scrollTop = 0;
-  if (guideOnly)
-    get("measuring-guide").scrollIntoView({
-      block: "center",
-      behavior: "instant",
-    });
-}
-document
-  .querySelectorAll("[data-base]")
-  .forEach((link) =>
-    link.addEventListener("click", () => useBase(link.dataset.base)),
-  );
-document
-  .querySelectorAll("[data-details]")
-  .forEach((button) =>
-    button.addEventListener("click", () =>
-      showProduct(
-        button.dataset.details,
-        button.classList.contains("measure-link"),
-      ),
-    ),
-  );
-document
-  .querySelectorAll("[data-view]")
-  .forEach((button) =>
-    button.addEventListener("click", () => setView(button.dataset.view)),
-  );
-modal
-  .querySelector(".sheet-close")
-  .addEventListener("click", () => modal.close());
-modal.addEventListener("click", (event) => {
-  if (event.target !== modal) return;
-  const bounds = modal.getBoundingClientRect();
-  if (
-    event.clientX < bounds.left ||
-    event.clientX > bounds.right ||
-    event.clientY < bounds.top ||
-    event.clientY > bounds.bottom
-  )
-    modal.close();
-});
-get("detail-base").addEventListener("click", (event) => {
-  modal.close();
-  if (event.currentTarget.dataset.guide === "true") {
-    event.preventDefault();
-    get("length").focus();
-  } else {
-    useBase(detailKey);
-  }
-});
 model.addEventListener("change", () => useBase(model.value));
 form.addEventListener("input", render);
 form.addEventListener("submit", (event) => {
@@ -260,4 +157,5 @@ form.addEventListener("submit", (event) => {
   document.querySelector(".form-status").textContent =
     "Готово. Файл со всеми выбранными параметрами подготовлен.";
 });
-useBase(model.value);
+const preset = new URLSearchParams(location.search).get("model");
+useBase(Object.hasOwn(products, preset) ? preset : model.value);

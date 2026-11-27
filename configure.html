@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Конструктор изделия — Крой</title>
+    <meta
+      name="description"
+      content="Выбор базовой модели, фактуры и оттенка кожи, нити, обработки края и инициалов с итоговой спецификацией."
+    />
+    <meta name="theme-color" content="#191817" />
+    <link
+      rel="canonical"
+      href="https://damirsaxapo.github.io/kroy-leather/configure.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Конструктор изделия — Крой" />
+    <meta
+      property="og:description"
+      content="Выбор базовой модели, фактуры и оттенка кожи, нити, обработки края и инициалов с итоговой спецификацией."
+    />
+    <meta
+      property="og:url"
+      content="https://damirsaxapo.github.io/kroy-leather/configure.html"
+    />
+    <meta
+      property="og:image"
+      content="https://damirsaxapo.github.io/kroy-leather/assets/hides.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <script defer src="navigation.js"></script>
+    <script defer src="app.js?v=multi-1"></script>
+  </head>
+  <body id="top" class="hide" data-page="configure">
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="site-head">
+      <div class="wrap head-bar">
+        <a class="brand" href="./" aria-label="Крой, главная"
+          ><img src="icon.svg" width="36" height="36" alt="" /><span
+            >КРОЙ</span
+          ></a
+        >
+        <nav class="wide-nav" aria-label="Основные разделы">
+          <a href="collection.html">Коллекция</a
+          ><a href="workshop.html">Мастерская</a
+          ><a href="materials.html">Кожа и детали</a
+          ><a href="care.html">Уход</a>
+        </nav>
+        <a class="nav-cta" href="configure.html">Собрать изделие</a>
+        <details class="mobile-nav">
+          <summary aria-label="Меню сайта">Меню</summary>
+          <nav aria-label="Мобильное меню">
+            <a href="./">Главная</a><a href="collection.html">Коллекция</a
+            ><a href="workshop.html">Мастерская</a
+            ><a href="materials.html">Кожа и детали</a
+            ><a href="care.html">Уход</a
+            ><a href="configure.html" aria-current="page">Собрать изделие</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="wrap crumbs" aria-label="Хлебные крошки">
+        <a class="" href="./">Главная</a
+        ><span aria-current="page">Конструктор изделия</span>
+      </nav>
+      <section class="custom" id="custom">
+        <div class="wrap config">
+          <div class="config-head">
+            <p class="label"><b></b>Индивидуальный подбор</p>
+            <h1>Ваш крой<span>.</span></h1>
+            <p>
+              Начните с модели из коллекции. Подберите фактуру, нить и край,
+              затем примерьте инициалы.
+            </p>
+            <div class="config-context">
+              <img alt="" id="base-photo" src="assets/bag.webp" />
+              <div>
+                <strong id="base-name">Дорожная сумка «Маршрут»</strong
+                ><a href="bag.html" id="base-url">Карточка базовой модели</a>
+              </div>
+            </div>
+          </div>
+          <form id="config-form">
+            <label for="model">Базовая модель</label
+            ><select id="model">
+              <option value="bag">Сумка «Маршрут»</option>
+              <option value="wallet">Картхолдер «Контур»</option>
+              <option value="belt">Ремень «Линия»</option>
+            </select>
+            <fieldset>
+              <legend>Оттенок кожи</legend>
+              <div class="colors" id="skin-colors"></div>
+            </fieldset>
+            <div class="config-pair">
+              <div>
+                <label for="texture">Фактура</label
+                ><select id="texture">
+                  <option>Гладкая</option>
+                  <option>Зернистая</option>
+                </select>
+              </div>
+              <div>
+                <label for="edge">Обработка края</label
+                ><select id="edge">
+                  <option>В тон кожи</option>
+                  <option>Тёмный урез</option>
+                </select>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Нить</legend>
+              <div class="colors" id="thread-colors"></div>
+            </fieldset>
+            <div class="belt-length" hidden="">
+              <label for="length">Ваша мерка, см</label
+              ><input
+                id="length"
+                inputmode="decimal"
+                max="300"
+                min="1"
+                placeholder="Например, 90"
+                step="0.1"
+                type="number"
+              />
+              <details class="measure-inline">
+                <summary>Как измерить свой ремень</summary>
+                <p>
+                  Измерьте от основания язычка пряжки до рабочего отверстия на
+                  разложенном ремне. Введите расстояние в сантиметрах.
+                </p>
+                <figure
+                  aria-label="Схема замера от основания язычка до рабочего отверстия"
+                  class="belt-diagram"
+                >
+                  <div class="belt-drawing">
+                    <i class="buckle"></i><i class="belt-holes"></i>
+                  </div>
+                  <div class="dimension"><span>ваша мерка</span></div>
+                  <figcaption>
+                    <span>Основание язычка</span><span>Рабочее отверстие</span>
+                  </figcaption>
+                </figure>
+              </details>
+            </div>
+            <label for="initials">Инициалы <small>до трёх букв</small></label
+            ><input
+              autocomplete="off"
+              id="initials"
+              maxlength="3"
+              pattern="[А-Яа-яЁёA-Za-z]{0,3}"
+              placeholder="Без тиснения"
+              spellcheck="false"
+              title="До трёх русских или латинских букв"
+            />
+            <a class="review-link" href="#spec">Посмотреть результат</a>
+          </form>
+          <div class="sample-wrap" id="spec">
+            <div class="sample" id="sample">
+              <div class="hide-edge">
+                <span class="sample-brand">КРОЙ</span
+                ><strong id="stamp"></strong>
+              </div>
+            </div>
+            <p>Образец кожи и строчки <span id="sample-caption"></span></p>
+            <div class="spec-card">
+              <h3>Спецификация</h3>
+              <dl id="spec-lines"></dl>
+              <button class="solid" form="config-form" type="submit">
+                Скачать спецификацию
+              </button>
+              <p class="form-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-row">
+          <a class="brand" href="./" aria-label="Крой, главная"
+            ><img src="icon.svg" width="36" height="36" alt="" /><span
+              >КРОЙ</span
+            ></a
+          >
+          <nav aria-label="Разделы в подвале">
+            <a href="collection.html">Коллекция</a
+            ><a href="workshop.html">Мастерская</a
+            ><a href="materials.html">Кожа и детали</a
+            ><a href="care.html">Уход</a
+            ><a href="configure.html" aria-current="page">Собрать изделие</a>
+          </nav>
+        </div>
+        <div class="foot-end">
+          <span>Демонстрационный сайт мастерской</span><a href="#top">Наверх</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
