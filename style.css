@@ -725,3 +725,336 @@ footer .wrap > a:last-child {
     transition: none !important;
   }
 }
+[hidden] {
+  display: none !important;
+}
+button.product-img {
+  width: 100%;
+  border: 0;
+  padding: 0;
+}
+button.text-link,
+.measure-link {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #867261;
+  padding: 2px 0;
+  font-family: inherit;
+}
+.product-actions {
+  display: flex;
+  gap: 8px 18px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.product-actions .text-link {
+  margin: 0;
+}
+.base-link {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--orange);
+  border-bottom: 1px solid #9b694b;
+}
+#product-dialog {
+  width: min(980px, calc(100% - 28px));
+  border: 1px solid #514a40;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--text);
+  padding: 0;
+  max-height: 90dvh;
+  overflow: auto;
+}
+#product-dialog::backdrop {
+  background: #0b0806bd;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.product-sheet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sheet-close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  background: #201c19;
+  color: #fff;
+  border: 1px solid #917d68;
+  border-radius: 50%;
+  font-size: 25px;
+  line-height: 1;
+}
+.sheet-visual {
+  background: #29231f;
+  position: relative;
+  align-self: stretch;
+  min-height: 420px;
+}
+.sheet-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.view-switch {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.view-switch button {
+  padding: 7px 12px;
+  border: 1px solid #c8bcad;
+  background: #211c19e6;
+  color: #f5f0e9;
+  font-size: 0.8rem;
+}
+.view-switch button[aria-pressed="true"] {
+  background: #f5ede1;
+  color: #241d17;
+}
+.sheet-info {
+  padding: 42px clamp(20px, 3.1vw, 42px) 30px;
+}
+.sheet-info h2 {
+  font-size: clamp(42px, 4.2vw, 66px);
+  margin: 10px 0 21px;
+}
+.sheet-info h3,
+.spec-card h3 {
+  font:
+    500 25px/1.2 Oswald,
+    Arial,
+    sans-serif;
+  margin: 0 0 8px;
+}
+.sheet-info p:not(.label) {
+  color: #ded5c9;
+  font-size: 0.93rem;
+}
+.detail-spec {
+  margin: 18px 0;
+}
+.detail-spec div,
+#spec-lines div {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.68fr) 1.32fr;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+  font-size: 0.87rem;
+}
+.detail-spec dt {
+  color: #c7b8a7;
+}
+.detail-spec dd,
+#spec-lines dd {
+  margin: 0;
+  font-weight: 600;
+}
+.belt-diagram {
+  background: #eae1d3;
+  color: #443326;
+  padding: 22px 16px 12px;
+  margin: 14px 0 20px;
+  border-radius: 2px;
+}
+.belt-drawing {
+  position: relative;
+  height: 21px;
+  background: linear-gradient(#643e28, #734d33);
+  margin: 12px 12px 0;
+  border-radius: 1px 10px 10px 1px;
+}
+.buckle {
+  position: absolute;
+  left: -9px;
+  top: -4px;
+  height: 28px;
+  width: 20px;
+  border: 3px solid #9b783c;
+  border-radius: 4px;
+}
+.buckle:after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 1px;
+  width: 14px;
+  border-top: 2px solid #c4a66b;
+}
+.belt-holes {
+  position: absolute;
+  left: 59%;
+  top: 8px;
+  background: #281a13;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  box-shadow:
+    12px 0 #e89c58,
+    24px 0 #281a13;
+}
+.dimension {
+  margin: 8px 0 0 23px;
+  width: calc((100% - 24px) * 0.59 + 4px);
+  border: 1px solid #7c5131;
+  border-top: 0;
+  height: 8px;
+  position: relative;
+}
+.dimension span {
+  position: absolute;
+  background: #eae1d3;
+  color: #65472f;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  padding-inline: 4px;
+}
+.belt-diagram figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  margin-top: 15px;
+}
+.config {
+  align-items: start;
+  grid-template-rows: auto 1fr;
+}
+.config-head {
+  align-self: end;
+}
+.config form {
+  align-self: stretch;
+}
+.config-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.config-pair label,
+.belt-length label {
+  display: block;
+  font-weight: 750;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.belt-length {
+  margin: 0 0 18px;
+}
+.measure-link {
+  display: inline-block;
+  font-size: 0.8rem;
+  margin: 5px 0;
+}
+.hide-edge {
+  box-shadow:
+    0 4px 0 var(--edge),
+    0 12px 15px -9px #24170cbc,
+    inset 0 1px 3px #ffffff66;
+}
+.hide-edge:before {
+  border: 2px dashed var(--thread);
+}
+.sample[data-texture="Зернистая"] .hide-edge {
+  background-size:
+    74px 70px,
+    auto,
+    auto;
+  background-image:
+    url(assets/grain.svg),
+    repeating-radial-gradient(
+      ellipse at 38% 44%,
+      #ffffff17 0 0.5px,
+      #0002 0.7px 1px,
+      transparent 1.6px 3px
+    ),
+    linear-gradient(155deg, #ffffff26, transparent 55%, #0003);
+  background-size:
+    88px 84px,
+    4px 5px,
+    auto;
+}
+.spec-card {
+  padding: 18px 0 0;
+}
+.spec-card h3 {
+  font-size: 1.45rem;
+}
+.spec-card dl {
+  margin: 10px 0 0;
+}
+#spec-lines div {
+  border-color: #c3b8a6;
+  padding: 5px 0;
+}
+.spec-card > .solid {
+  width: auto;
+  margin-top: 16px;
+}
+.review-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 20px;
+}
+.config form .colors label {
+  min-height: 38px;
+}
+@media (max-width: 720px) {
+  .product-sheet {
+    grid-template-columns: 1fr;
+  }
+  .sheet-visual {
+    min-height: 0;
+    aspect-ratio: 1.35;
+  }
+  .sheet-info {
+    padding: 23px 20px;
+  }
+  .sheet-info h2 {
+    margin: 8px 0 16px;
+  }
+  .config-pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .config form {
+    grid-row: 2;
+  }
+  .sample-wrap {
+    grid-row: 3;
+  }
+  .sample {
+    min-height: 170px;
+  }
+  .config .spec-card .solid {
+    width: 100%;
+  }
+  .sheet-visual {
+    aspect-ratio: 1.33;
+  }
+  .product-actions {
+    margin-top: 14px;
+  }
+}

@@ -81,70 +81,76 @@
         </div>
         <div class="products">
           <article id="bag">
-            <a
+            <button
               class="product-img"
-              href="#custom"
-              data-product="Сумка «Маршрут»"
-              aria-label="Настроить сумку Маршрут"
-              ><img
+              type="button"
+              data-details="bag"
+              aria-label="Рассмотреть сумку Маршрут"
+            >
+              <img
                 src="assets/bag.webp"
-                alt="Коньячная сумка с двумя ручками"
                 loading="lazy"
-            /></a>
+                alt="Дорожная сумка Маршрут"
+              />
+            </button>
             <div class="product-label">Дорожная сумка</div>
             <h3>Маршрут</h3>
-            <p>
-              Мягкий объём, две короткие ручки и широкое раскрытие для вещей в
-              дорогу.
-            </p>
-            <a class="text-link" href="#custom" data-product="Сумка «Маршрут»"
-              >Подобрать детали</a
-            >
+            <p>48 × 28 × 25 см. Для смены одежды и несессера на выходные.</p>
+            <div class="product-actions">
+              <button class="text-link" type="button" data-details="bag">
+                Что помещается</button
+              ><a class="base-link" href="#custom" data-base="bag"
+                >Собрать на основе этой</a
+              >
+            </div>
           </article>
-          <article>
-            <a
+          <article id="wallet">
+            <button
               class="product-img"
-              href="#custom"
-              data-product="Картхолдер «Контур»"
-              aria-label="Настроить картхолдер Контур"
-              ><img
+              type="button"
+              data-details="wallet"
+              aria-label="Рассмотреть картхолдер Контур"
+            >
+              <img
                 src="assets/wallet.webp"
-                alt="Тонкий бордовый картхолдер с наружными карманами"
                 loading="lazy"
-            /></a>
+                alt="Бордовый картхолдер Контур"
+              />
+            </button>
             <div class="product-label">Картхолдер</div>
             <h3>Контур</h3>
-            <p>
-              Тонкий профиль и открытые карманы. Самое нужное помещается в
-              ладони.
-            </p>
-            <a
-              class="text-link"
-              href="#custom"
-              data-product="Картхолдер «Контур»"
-              >Подобрать детали</a
-            >
+            <p>10 × 7 см. Три наружных слота и центральный карман.</p>
+            <div class="product-actions">
+              <button class="text-link" type="button" data-details="wallet">
+                Что помещается</button
+              ><a class="base-link" href="#custom" data-base="wallet"
+                >Собрать на основе этой</a
+              >
+            </div>
           </article>
-          <article>
-            <a
+          <article id="belt">
+            <button
               class="product-img"
-              href="#custom"
-              data-product="Ремень «Линия»"
-              aria-label="Настроить ремень Линия"
-              ><img
+              type="button"
+              data-details="belt"
+              aria-label="Рассмотреть ремень Линия"
+            >
+              <img
                 src="assets/belt.webp"
-                alt="Коричневый ремень с матовой пряжкой"
                 loading="lazy"
-            /></a>
+                alt="Шоколадный ремень Линия с латунной пряжкой"
+              />
+            </button>
             <div class="product-label">Поясной ремень</div>
             <h3>Линия</h3>
-            <p>
-              Цельная полоса кожи и лаконичная пряжка с мягким металлическим
-              блеском.
-            </p>
-            <a class="text-link" href="#custom" data-product="Ремень «Линия»"
-              >Подобрать детали</a
-            >
+            <p>Ширина 3,5 см. Длина подбирается по вашему ремню.</p>
+            <div class="product-actions">
+              <button class="text-link" type="button" data-details="belt">
+                Как снять мерку</button
+              ><a class="base-link" href="#custom" data-base="belt"
+                >Собрать на основе этой</a
+              >
+            </div>
           </article>
         </div>
       </section>
@@ -154,62 +160,87 @@
             <p class="label"><b></b>Индивидуальный подбор</p>
             <h2>Ваш крой<span>.</span></h2>
             <p>
-              Подберите оттенок и примерьте инициалы. Готовую спецификацию можно
-              сохранить для мастера.
+              Начните с модели из коллекции. Подберите фактуру, нить и край,
+              затем примерьте инициалы.
             </p>
           </div>
-          <div class="sample-wrap">
-            <div class="sample" id="sample">
-              <div class="hide-edge">
-                <span class="sample-brand">КРОЙ</span
-                ><strong id="stamp">АБ</strong>
-              </div>
-            </div>
-            <p>Образец тиснения <span id="sample-caption">Коньяк</span></p>
-          </div>
           <form id="config-form">
-            <label for="model">Изделие</label
+            <label for="model">Базовая модель</label
             ><select id="model">
-              <option>Сумка «Маршрут»</option>
-              <option>Картхолдер «Контур»</option>
-              <option>Ремень «Линия»</option>
+              <option value="bag">Сумка «Маршрут»</option>
+              <option value="wallet">Картхолдер «Контур»</option>
+              <option value="belt">Ремень «Линия»</option>
             </select>
             <fieldset>
               <legend>Оттенок кожи</legend>
-              <div class="colors">
-                <label
-                  ><input type="radio" name="color" value="Коньяк" checked /><i
-                    style="--swatch: #92502d"
-                  ></i
-                  >Коньяк</label
-                ><label
-                  ><input type="radio" name="color" value="Бордо" /><i
-                    style="--swatch: #6a3034"
-                  ></i
-                  >Бордо</label
-                ><label
-                  ><input type="radio" name="color" value="Графит" /><i
-                    style="--swatch: #393737"
-                  ></i
-                  >Графит</label
-                >
-              </div>
+              <div class="colors" id="skin-colors"></div>
             </fieldset>
-            <label for="initials">Тиснение <small>до трёх букв</small></label
+            <div class="config-pair">
+              <div>
+                <label for="texture">Фактура</label
+                ><select id="texture">
+                  <option>Гладкая</option>
+                  <option>Зернистая</option>
+                </select>
+              </div>
+              <div>
+                <label for="edge">Обработка края</label
+                ><select id="edge">
+                  <option>В тон кожи</option>
+                  <option>Тёмный урез</option>
+                </select>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Нить</legend>
+              <div class="colors" id="thread-colors"></div>
+            </fieldset>
+            <div class="belt-length" hidden>
+              <label for="length">Ваша мерка, см</label
+              ><input
+                id="length"
+                type="number"
+                min="1"
+                max="300"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="Например, 90"
+              /><button type="button" class="measure-link" data-details="belt">
+                Как измерить свой ремень
+              </button>
+            </div>
+            <label for="initials">Инициалы <small>до трёх букв</small></label
             ><input
               id="initials"
-              value="АБ"
               maxlength="3"
-              placeholder="Без инициалов"
+              placeholder="Без тиснения"
               autocomplete="off"
               spellcheck="false"
               pattern="[А-Яа-яЁёA-Za-z]{0,3}"
               title="До трёх русских или латинских букв"
-            /><button class="solid" type="submit">Сохранить подбор</button>
-            <p class="form-status" role="status"></p>
+            />
+            <a class="review-link" href="#spec">Посмотреть результат</a>
           </form>
+          <div class="sample-wrap" id="spec">
+            <div class="sample" id="sample">
+              <div class="hide-edge">
+                <span class="sample-brand">КРОЙ</span
+                ><strong id="stamp"></strong>
+              </div>
+            </div>
+            <p>Образец кожи и строчки <span id="sample-caption"></span></p>
+            <div class="spec-card">
+              <h3>Спецификация</h3>
+              <dl id="spec-lines"></dl>
+              <button class="solid" type="submit" form="config-form">
+                Скачать спецификацию
+              </button>
+              <p class="form-status" role="status"></p>
+            </div>
+          </div>
         </div>
       </section>
+
       <section id="craft" class="craft wrap">
         <div>
           <p class="label"><b></b>Кожа в деталях</p>
@@ -250,5 +281,51 @@
         ><a href="#top">Наверх</a>
       </div>
     </footer>
+    <dialog id="product-dialog" aria-labelledby="detail-name">
+      <div class="product-sheet">
+        <button class="sheet-close" type="button" aria-label="Закрыть">
+          ×
+        </button>
+        <div class="sheet-visual">
+          <img id="detail-img" alt="" />
+          <div class="view-switch" role="group" aria-label="Ракурс изделия">
+            <button type="button" data-view="use" aria-pressed="true">
+              В использовании</button
+            ><button type="button" data-view="front" aria-pressed="false">
+              Внешний вид
+            </button>
+          </div>
+        </div>
+        <div class="sheet-info">
+          <p class="label" id="detail-kind"></p>
+          <h2 id="detail-name"></h2>
+          <h3 id="detail-purpose"></h3>
+          <p id="detail-story"></p>
+          <dl class="detail-spec" id="detail-spec"></dl>
+          <div id="measuring-guide" hidden>
+            <h3>Как снять мерку</h3>
+            <p>
+              Разложите привычный ремень прямо. Измерьте от основания язычка
+              пряжки до отверстия, которым вы пользуетесь.
+            </p>
+            <figure
+              class="belt-diagram"
+              aria-label="Схема замера от основания язычка до рабочего отверстия"
+            >
+              <div class="belt-drawing">
+                <i class="buckle"></i><i class="belt-holes"></i>
+              </div>
+              <div class="dimension"><span>ваша мерка</span></div>
+              <figcaption>
+                <span>Основание язычка</span><span>Рабочее отверстие</span>
+              </figcaption>
+            </figure>
+          </div>
+          <a class="solid" id="detail-base" href="#custom"
+            >Собрать на основе этой</a
+          >
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
