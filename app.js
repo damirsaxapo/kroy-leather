@@ -115,14 +115,16 @@ function render() {
   writeRows(get("spec-lines"), selection());
   document.querySelector(".form-status").textContent = "";
 }
-function useBase(key) {
+function useBase(key, initialColor = null) {
   const product = products[key];
   model.value = key;
   get("base-photo").src = "assets/" + product.front;
   get("base-photo").alt = product.frontAlt;
   get("base-name").textContent = product.kind + " «" + product.name + "»";
   get("base-url").href = key + ".html";
-  form.elements.color.value = product.color;
+  form.elements.color.value = Object.hasOwn(skins, initialColor)
+    ? initialColor
+    : product.color;
   form.elements.thread.value = product.thread;
   get("texture").value = product.texture;
   get("edge").value = product.edge;
@@ -157,5 +159,9 @@ form.addEventListener("submit", (event) => {
   document.querySelector(".form-status").textContent =
     "Готово. Файл со всеми выбранными параметрами подготовлен.";
 });
-const preset = new URLSearchParams(location.search).get("model");
-useBase(Object.hasOwn(products, preset) ? preset : model.value);
+const params = new URLSearchParams(location.search);
+const preset = params.get("model");
+useBase(
+  Object.hasOwn(products, preset) ? preset : model.value,
+  params.get("color"),
+);
